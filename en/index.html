@@ -83,10 +83,37 @@
     <div class="ad-slot">Reserved space for bottom ad unit (Responsive Display)</div>
 
     <section class="content-box">
-      <h2>Monthly vs. Annual Compounding</h2>
-      <p>With monthly compounding, interest is calculated and added to your balance every month, earning returns on those gains throughout the rest of the year. With annual compounding, interest is credited once at the end of each year.</p>
-      <h2>Practical Example</h2>
-      <p>Starting with $1,000 and adding $200 at the end of each month at an 8% annual rate over 10 years yields $38,808.81 under monthly compounding versus $36,936.67 under annual compounding.</p>
+      <h2>What Is Compound Interest and How Does It Work?</h2>
+      <p>Compound interest is the financial mechanism where returns earned on your initial principal are automatically reinvested to generate additional interest in subsequent periods. Unlike simple interest &mdash;which is calculated solely on the original deposit&mdash; compound interest allows your balance to grow exponentially over time.</p>
+
+      <h2>Compound Interest Formula with Regular Contributions</h2>
+      <p>To project the future value of an initial deposit combined with end-of-month recurring contributions, financial models use the standard compounding equation:</p>
+      <p><strong>FV = P &times; (1 + r/n)<sup>n&times;t</sup> + PMT &times; [ ((1 + r/n)<sup>n&times;t</sup> &minus; 1) / (r/n) ]</strong></p>
+      <ul>
+        <li><strong>FV:</strong> Future value or estimated ending balance.</li>
+        <li><strong>P:</strong> Initial principal deposit.</li>
+        <li><strong>PMT:</strong> Periodic contribution added each interval.</li>
+        <li><strong>r:</strong> Annual nominal interest rate in decimal form.</li>
+        <li><strong>n:</strong> Compounding frequency per year (12 for monthly, 1 for annually).</li>
+        <li><strong>t:</strong> Investment time horizon in years.</li>
+      </ul>
+
+      <h2>Monthly vs. Annual Compounding Frequency</h2>
+      <p>Under <strong>monthly compounding</strong>, interest is calculated and credited to your balance every month, enabling those gains to earn additional returns throughout the remainder of the year. Under <strong>annual compounding</strong>, interest is credited once at the end of each full year. For the same 8% nominal rate, monthly compounding consistently produces a higher ending balance.</p>
+
+      <h2>Step-by-Step Practical Example</h2>
+      <p>Suppose you start with an initial deposit of <strong>$1,000</strong> and contribute <strong>$200 per month</strong> over <strong>10 years</strong> at an estimated <strong>8% annual rate</strong>:</p>
+      <ul>
+        <li><strong>Total out-of-pocket principal:</strong> $1,000 + ($200 &times; 120 months) = <strong>$25,000.00</strong>.</li>
+        <li><strong>Ending balance with monthly compounding:</strong> <strong>$38,808.81</strong> ($13,808.81 in interest earned).</li>
+        <li><strong>Ending balance with annual compounding:</strong> <strong>$36,936.67</strong> ($11,936.67 in interest earned).</li>
+      </ul>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <ul>
+        <li><strong>Why does time matter more than initial deposit size?</strong> Because exponential growth accelerates in later years, the final years of a long-term investment often generate more interest than all early years combined.</li>
+        <li><strong>Do these results account for inflation or taxes?</strong> No. Figures represent gross nominal returns. Use our <a href="inflation.html" style="color: var(--accent);">Inflation Calculator</a> to estimate real purchasing power.</li>
+      </ul>
     </section>
 
     <footer>
