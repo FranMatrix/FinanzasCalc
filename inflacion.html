@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculadora de inflación y pérdida de poder adquisitivo." />
+  <title>Calculadora de Inflación y Poder Adquisitivo | FinanzasCalc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Interés Compuesto</a>
+        <a href="inflacion.html" class="nav-link active">Inflación</a>
+        <a href="tasas.html" class="nav-link">Tasas TNA / TEA</a>
+        <a href="ahorro.html" class="nav-link">Meta de Ahorro</a>
+        <a href="en/inflation.html" class="lang-btn">EN</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Calculadora de Inflación y Poder Adquisitivo</h1>
+      <p>Descubre cuánto valor pierde el dinero sin invertir y cuánto necesitarás a futuro.</p>
+    </header>
+
+    <div class="ad-slot">Espacio reservado para anuncio superior (Display Responsivo)</div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="form-group">
+          <label for="inf-amount">Monto actual ($)</label>
+          <input type="number" id="inf-amount" value="1000" min="1" step="100" />
+        </div>
+        <div class="form-group">
+          <label for="inf-rate">Inflación anual promedio (%)</label>
+          <input type="number" id="inf-rate" value="5" min="0" max="500" step="0.5" />
+        </div>
+        <div class="form-group">
+          <label for="inf-years">Años proyectados</label>
+          <input type="number" id="inf-years" value="5" min="1" max="50" />
+        </div>
+        <button class="calc-btn" onclick="calcInflacion()">Calcular impacto</button>
+      </div>
+
+      <div class="card">
+        <div class="result-box">
+          <div class="label">Poder de compra real equivalente</div>
+          <div class="total" id="inf-real" style="color: #f87171;">$0.00</div>
+        </div>
+        <div class="breakdown">
+          <div class="stat">
+            <span>Costo futuro equivalente</span>
+            <strong id="inf-future" style="color: #fbbf24;">$0.00</strong>
+          </div>
+          <div class="stat">
+            <span>Pérdida de valor</span>
+            <strong id="inf-loss" style="color: #f87171;">0%</strong>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="bar-blue" id="inf-bar-keep" style="width: 75%;"></div>
+          <div class="bar-red" id="inf-bar-lost" style="width: 25%;"></div>
+        </div>
+        <p class="note">Si guardas el dinero sin rendimiento, su capacidad de compra real se reduce en el tramo rojo.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot">Espacio reservado para anuncio inferior (Display Responsivo)</div>
+
+    <section class="content-box">
+      <h2>¿Cómo erosiona la inflación tus ahorros?</h2>
+      <p>La inflación es el aumento sostenido de los precios en una economía. Cuando el dinero permanece inmovilizado sin generar intereses, su capacidad para comprar bienes y servicios disminuye año tras año.</p>
+      <h2>Costo futuro vs. poder de compra real</h2>
+      <p>El costo futuro indica cuántos dólares necesitarás dentro de un plazo para adquirir lo mismo que hoy vale tu monto inicial. El poder de compra real muestra a cuánto equivale ese dinero en moneda de hoy.</p>
+    </section>
+
+    <footer>
+      <a href="privacidad.html">Política de Privacidad</a> |
+      <a href="aviso-legal.html">Aviso Legal</a> |
+      <a href="contacto.html">Contacto</a>
+    </footer>
+  </div>
+
+  <script>
+    function formatMoney(num) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(num);
+    }
+    function calcInflacion() {
+      const amount = parseFloat(document.getElementById('inf-amount').value) || 0;
+      const rate = (parseFloat(document.getElementById('inf-rate').value) || 0) / 100;
+      const years = parseInt(document.getElementById('inf-years').value) || 1;
+
+      const factor = Math.pow(1 + rate, years);
+      const futureCost = amount * factor;
+      const realValue = factor > 0 ? amount / factor : 0;
+      const lossPct = amount > 0 ? ((amount - realValue) / amount) * 100 : 0;
+
+      document.getElementById('inf-real').textContent = formatMoney(realValue);
+      document.getElementById('inf-future').textContent = formatMoney(futureCost);
+      document.getElementById('inf-loss').textContent = lossPct.toFixed(1) + '%';
+
+      const keepPct = Math.max(0, Math.min(100, 100 - lossPct));
+      document.getElementById('inf-bar-keep').style.width = keepPct + '%';
+      document.getElementById('inf-bar-lost').style.width = (100 - keepPct) + '%';
+    }
+    calcInflacion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free compound interest calculator with monthly contributions and monthly or annual compounding frequency." />
+  <title>Compound Interest Calculator Online | FinanzasCalc</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Compound Interest</a>
+        <a href="inflation.html" class="nav-link">Inflation</a>
+        <a href="rates.html" class="nav-link">APR / APY Rates</a>
+        <a href="savings.html" class="nav-link">Savings Goal</a>
+        <a href="../index.html" class="lang-btn">ES</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Compound Interest Calculator</h1>
+      <p>Simulate the growth of your savings and investments with monthly or annual compounding.</p>
+    </header>
+
+    <div class="ad-slot">Reserved space for top ad unit (Responsive Display)</div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="form-group">
+          <label for="ic-initial">Initial deposit ($)</label>
+          <input type="number" id="ic-initial" value="1000" min="0" step="100" />
+        </div>
+        <div class="form-group">
+          <label for="ic-monthly">Monthly contribution ($)</label>
+          <input type="number" id="ic-monthly" value="200" min="0" step="50" />
+        </div>
+        <div class="form-group">
+          <label for="ic-rate">Annual interest rate (%)</label>
+          <input type="number" id="ic-rate" value="8" min="0" max="200" step="0.5" />
+        </div>
+        <div class="form-group">
+          <label for="ic-freq">Compounding frequency</label>
+          <select id="ic-freq">
+            <option value="12">Monthly (12 times per year)</option>
+            <option value="1">Annually (1 time per year)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ic-years">Time horizon (years)</label>
+          <input type="number" id="ic-years" value="10" min="1" max="50" />
+        </div>
+        <button class="calc-btn" onclick="calcInteres()">Calculate projection</button>
+      </div>
+
+      <div class="card">
+        <div class="result-box">
+          <div class="label">Estimated final balance</div>
+          <div class="total" id="ic-final">$0.00</div>
+        </div>
+        <div class="breakdown">
+          <div class="stat">
+            <span>Total principal contributed</span>
+            <strong id="ic-contrib" style="color: #60a5fa;">$0.00</strong>
+          </div>
+          <div class="stat">
+            <span>Total interest earned</span>
+            <strong id="ic-gain" style="color: var(--accent);">$0.00</strong>
+          </div>
+        </div>
+        <div class="bar-container">
+          <div class="bar-blue" id="ic-bar-cap" style="width: 50%;"></div>
+          <div class="bar-green" id="ic-bar-int" style="width: 50%;"></div>
+        </div>
+        <p class="note">Blue: money contributed out of pocket | Green: compound interest earned.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot">Reserved space for bottom ad unit (Responsive Display)</div>
+
+    <section class="content-box">
+      <h2>Monthly vs. Annual Compounding</h2>
+      <p>With monthly compounding, interest is calculated and added to your balance every month, earning returns on those gains throughout the rest of the year. With annual compounding, interest is credited once at the end of each year.</p>
+      <h2>Practical Example</h2>
+      <p>Starting with $1,000 and adding $200 at the end of each month at an 8% annual rate over 10 years yields $38,808.81 under monthly compounding versus $36,936.67 under annual compounding.</p>
+    </section>
+
+    <footer>
+      <a href="legal.html#privacy">Privacy Policy</a> |
+      <a href="legal.html#terms">Legal Notice</a> |
+      <a href="legal.html#contact">Contact</a>
+    </footer>
+  </div>
+
+  <script>
+    function formatMoney(num) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(num);
+    }
+    function calcInteres() {
+      const initial = parseFloat(document.getElementById('ic-initial').value) || 0;
+      const monthly = parseFloat(document.getElementById('ic-monthly').value) || 0;
+      const rate = (parseFloat(document.getElementById('ic-rate').value) || 0) / 100;
+      const freq = parseInt(document.getElementById('ic-freq').value) || 12;
+      const years = parseInt(document.getElementById('ic-years').value) || 1;
+
+      const totalMonths = years * 12;
+      let balance = initial;
+
+      if (freq === 12) {
+        const mRate = rate / 12;
+        for (let i = 0; i < totalMonths; i++) {
+          balance = balance * (1 + mRate) + monthly;
+        }
+      } else {
+        for (let y = 0; y < years; y++) {
+          balance = balance * (1 + rate) + (monthly * 12);
+        }
+      }
+
+      const contrib = initial + (monthly * totalMonths);
+      const gain = Math.max(0, balance - contrib);
+
+      document.getElementById('ic-final').textContent = formatMoney(balance);
+      document.getElementById('ic-contrib').textContent = formatMoney(contrib);
+      document.getElementById('ic-gain').textContent = formatMoney(gain);
+
+      const capPct = balance > 0 ? (contrib / balance) * 100 : 50;
+      document.getElementById('ic-bar-cap').style.width = capPct + '%';
+      document.getElementById('ic-bar-int').style.width = (100 - capPct) + '%';
+    }
+    calcInteres();
+  </script>
+</body>
+</html>
