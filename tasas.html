@@ -3,33 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Conversor online de Tasa Nominal Anual (TNA) a Tasa Efectiva Anual (TEA)." />
+  <meta name="description" content="Conversor online de Tasa Nominal Anual (TNA) a Tasa Efectiva Anual (TEA) con tabla comparativa por capitalización." />
   <title>Conversor de Tasas TNA a TEA Online | FinanzasCalc</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/tasas.html" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/tasas.html" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/rates.html" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/tasas.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FinanzasCalc" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://financecalc.xyz/tasas.html" />
+  <meta property="og:title" content="Conversor de Tasas TNA a TEA Online | FinanzasCalc" />
+  <meta property="og:description" content="Convierte entre Tasa Nominal Anual (TNA) y Tasa Efectiva Anual (TEA) según la frecuencia de capitalización." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Conversor de Tasas TNA a TEA Online | FinanzasCalc" />
+  <meta name="twitter:description" content="Convierte entre Tasa Nominal Anual (TNA) y Tasa Efectiva Anual (TEA) según la frecuencia de capitalización." />
   <link rel="stylesheet" href="style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Conversor de Tasas TNA a TEA - FinanzasCalc",
+    "url": "https://financecalc.xyz/tasas.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "es",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="rates">
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+  <nav class="navbar" aria-label="Navegación principal">
     <div class="nav-inner">
       <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Interés Compuesto</a>
         <a href="inflacion.html" class="nav-link">Inflación</a>
-        <a href="tasas.html" class="nav-link active">Tasas TNA / TEA</a>
+        <a href="tasas.html" class="nav-link active" aria-current="page">Tasas TNA / TEA</a>
         <a href="ahorro.html" class="nav-link">Meta de Ahorro</a>
-        <a href="en/rates.html" class="lang-btn">EN</a>
+      </div>
+      <div class="nav-controls">
+        <a href="en/rates.html" class="lang-btn" hreflang="en">EN</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container">
     <header>
       <h1>Conversor de Tasas TNA a TEA</h1>
       <p>Convierte entre Tasa Nominal Anual y Tasa Efectiva Anual según su capitalización.</p>
     </header>
 
-    <div class="ad-slot">Espacio reservado para anuncio superior (Display Responsivo)</div>
+    <div class="ad-slot"><!-- Inserta aquí tu unidad de AdSense superior --></div>
 
     <div class="grid">
       <div class="card">
@@ -41,8 +71,12 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="rate-val">Tasa anual (%)</label>
+          <div class="label-row">
+            <label for="rate-val">Tasa anual (%)</label>
+            <span class="hint-inline">0% – 200%</span>
+          </div>
           <input type="number" id="rate-val" value="12" min="0" max="1000" step="0.1" />
+          <input type="range" min="0" max="200" step="0.5" value="12" data-sync="rate-val" aria-label="Deslizador tasa anual" />
         </div>
         <div class="form-group">
           <label for="rate-freq">Capitalización</label>
@@ -51,12 +85,16 @@
             <option value="4">Trimestral (4 períodos al año)</option>
             <option value="2">Semestral (2 períodos al año)</option>
             <option value="365">Diaria (365 períodos al año)</option>
+            <option value="1">Anual (1 período al año)</option>
           </select>
         </div>
-        <button class="calc-btn" onclick="calcTasas()">Convertir tasa</button>
+        <div class="actions-row">
+          <button type="button" id="rate-calc-btn" class="calc-btn">Convertir tasa</button>
+          <button type="button" id="share-btn" class="btn-secondary">Compartir simulación</button>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" aria-live="polite">
         <div class="result-box">
           <div class="label" id="rate-result-label">Tasa Efectiva Anual (TEA)</div>
           <div class="total" id="rate-result">0.00%</div>
@@ -64,18 +102,36 @@
         <div class="breakdown">
           <div class="stat">
             <span>Tasa periódica</span>
-            <strong id="rate-periodic" style="color: #60a5fa;">0.00%</strong>
+            <strong id="rate-periodic" class="text-blue">0.00%</strong>
           </div>
           <div class="stat">
             <span>Tasa mensual equiv.</span>
-            <strong id="rate-monthly" style="color: var(--accent);">0.00%</strong>
+            <strong id="rate-monthly" class="text-accent">0.00%</strong>
           </div>
         </div>
         <p class="note">La TEA refleja el rendimiento real tras reinvertir los intereses generados en cada período.</p>
       </div>
     </div>
 
-    <div class="ad-slot">Espacio reservado para anuncio inferior (Display Responsivo)</div>
+    <section class="card chart-section" aria-label="Comparativa de frecuencias de capitalización">
+      <div class="chart-header">
+        <h2>Comparativa según frecuencia de capitalización</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Capitalización</th>
+              <th>Tasa periódica</th>
+              <th>Tasa equivalente</th>
+            </tr>
+          </thead>
+          <tbody id="rate-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ad-slot"><!-- Inserta aquí tu unidad de AdSense inferior --></div>
 
     <section class="content-box">
       <h2>Diferencia entre Tasa Nominal Anual (TNA) y Tasa Efectiva Anual (TEA)</h2>
@@ -99,35 +155,8 @@
       <a href="aviso-legal.html">Aviso Legal</a> |
       <a href="contacto.html">Contacto</a>
     </footer>
-  </div>
+  </main>
 
-  <script>
-    function calcTasas() {
-      const type = document.getElementById('rate-type').value;
-      const val = (parseFloat(document.getElementById('rate-val').value) || 0) / 100;
-      const n = parseInt(document.getElementById('rate-freq').value) || 12;
-
-      let resultRate = 0, periodicRate = 0, tea = 0;
-
-      if (type === 'tna_to_tea') {
-        periodicRate = val / n;
-        tea = Math.pow(1 + periodicRate, n) - 1;
-        resultRate = tea;
-        document.getElementById('rate-result-label').textContent = "Tasa Efectiva Anual (TEA)";
-      } else {
-        tea = val;
-        periodicRate = Math.pow(1 + tea, 1 / n) - 1;
-        resultRate = periodicRate * n;
-        document.getElementById('rate-result-label').textContent = "Tasa Nominal Anual (TNA)";
-      }
-
-      const effMonthly = Math.pow(1 + tea, 1 / 12) - 1;
-
-      document.getElementById('rate-result').textContent = (resultRate * 100).toFixed(2) + '%';
-      document.getElementById('rate-periodic').textContent = (periodicRate * 100).toFixed(2) + '%';
-      document.getElementById('rate-monthly').textContent = (effMonthly * 100).toFixed(2) + '%';
-    }
-    calcTasas();
-  </script>
+  <script defer src="app.js"></script>
 </body>
 </html>

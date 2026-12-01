@@ -3,46 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy, Terms & Contact | FinanzasCalc</title>
+  <meta name="description" content="Privacy policy, financial disclaimer, and contact information for FinanceCalc." />
+  <title>Privacy Policy, Terms & Contact | FinanceCalc</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/en/legal.html" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/privacidad.html" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/legal.html" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/privacidad.html" />
   <link rel="stylesheet" href="../style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="contact">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
+      <a href="index.html" class="brand">Finance<span>Calc</span></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Compound Interest</a>
         <a href="inflation.html" class="nav-link">Inflation</a>
         <a href="rates.html" class="nav-link">APR / APY Rates</a>
         <a href="savings.html" class="nav-link">Savings Goal</a>
-        <a href="../privacidad.html" class="lang-btn">ES</a>
+      </div>
+      <div class="nav-controls">
+        <a href="../privacidad.html" class="lang-btn" hreflang="es">ES</a>
       </div>
     </div>
   </nav>
-  <div class="container">
+
+  <main id="main-content" class="container">
     <header>
       <h1>Legal Information & Contact</h1>
-      <p>Privacy Policy, Disclaimer, and Support</p>
+      <p>Last updated: December 2026 &mdash; Privacy Policy, Disclaimer, and Support</p>
     </header>
     <section class="content-box" id="privacy">
       <h2>1. Privacy Policy & Cookies</h2>
-      <p>FinanzasCalc respects your privacy. All calculators run locally in your web browser; no financial figures you enter are stored or transmitted to external servers. Third-party vendors, including Google AdSense, use cookies to serve ads based on prior visits to this or other websites.</p>
+      <p>FinanceCalc respects your privacy. All calculators run locally in your web browser; no financial figures you enter are stored or transmitted to external servers. Only your selected currency preference is stored locally in your browser via <code>localStorage</code>. Third-party vendors, including Google AdSense, use cookies to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising in <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>.</p>
     </section>
     <section class="content-box" id="terms">
       <h2>2. Financial Disclaimer</h2>
-      <p>All tools and content provided on FinanzasCalc are for informational and educational purposes only and do not constitute financial, tax, or investment advice.</p>
+      <p>All tools and content provided on FinanceCalc are for informational and educational purposes only and do not constitute financial, tax, or investment advice.</p>
     </section>
     <section class="content-box" id="contact">
       <h2>3. Contact</h2>
-      <p>For inquiries, feedback, or bug reports, reach us at: <strong>fraanbusiness1@gmail.com</strong></p>
+      <p>For inquiries, feedback, or bug reports, reach us at: <a href="mailto:fraanbusiness1@gmail.com"><strong>fraanbusiness1@gmail.com</strong></a></p>
+      <div class="actions-row" style="margin-top: 12px;">
+        <button type="button" id="copy-email-btn" class="btn-secondary">Copy email</button>
+      </div>
     </section>
     <footer>
       <a href="legal.html#privacy">Privacy Policy</a> |
       <a href="legal.html#terms">Legal Notice</a> |
       <a href="legal.html#contact">Contact</a>
     </footer>
-  </div>
+  </main>
+
+  <script defer src="../app.js"></script>
 </body>
 </html>

@@ -3,64 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Calculadora de inflación y pérdida de poder adquisitivo." />
+  <meta name="description" content="Calculadora de inflación y pérdida de poder adquisitivo con proyección gráfica y tabla año a año." />
   <title>Calculadora de Inflación y Poder Adquisitivo | FinanzasCalc</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/inflacion.html" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/inflacion.html" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/inflation.html" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/inflacion.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FinanzasCalc" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://financecalc.xyz/inflacion.html" />
+  <meta property="og:title" content="Calculadora de Inflación y Poder Adquisitivo | FinanzasCalc" />
+  <meta property="og:description" content="Descubre cuánto valor pierde el dinero sin invertir y cuánto necesitarás en el futuro." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Calculadora de Inflación y Poder Adquisitivo | FinanzasCalc" />
+  <meta name="twitter:description" content="Descubre cuánto valor pierde el dinero sin invertir y cuánto necesitarás en el futuro." />
   <link rel="stylesheet" href="style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Inflación - FinanzasCalc",
+        "url": "https://financecalc.xyz/inflacion.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo proteger el capital frente a la inflación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El objetivo mínimo de cualquier estrategia de ahorro es obtener una tasa efectiva anual (TEA) igual o superior a la inflación esperada para preservar el poder de compra real."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La inflación se suma o se multiplica año a año?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se multiplica de forma acumulativa, ya que cada año el aumento de precios se calcula sobre los precios ya incrementados del año anterior."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="inflation">
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+  <nav class="navbar" aria-label="Navegación principal">
     <div class="nav-inner">
       <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Interés Compuesto</a>
-        <a href="inflacion.html" class="nav-link active">Inflación</a>
+        <a href="inflacion.html" class="nav-link active" aria-current="page">Inflación</a>
         <a href="tasas.html" class="nav-link">Tasas TNA / TEA</a>
         <a href="ahorro.html" class="nav-link">Meta de Ahorro</a>
-        <a href="en/inflation.html" class="lang-btn">EN</a>
+      </div>
+      <div class="nav-controls">
+        <select id="currency-select" class="currency-select" aria-label="Seleccionar moneda">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="ARS">ARS ($)</option>
+          <option value="MXN">MXN ($)</option>
+          <option value="COP">COP ($)</option>
+          <option value="CLP">CLP ($)</option>
+          <option value="PEN">PEN (S/)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+        <a href="en/inflation.html" class="lang-btn" hreflang="en">EN</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container">
     <header>
       <h1>Calculadora de Inflación y Poder Adquisitivo</h1>
       <p>Descubre cuánto valor pierde el dinero sin invertir y cuánto necesitarás a futuro.</p>
     </header>
 
-    <div class="ad-slot">Espacio reservado para anuncio superior (Display Responsivo)</div>
+    <div class="ad-slot"><!-- Inserta aquí tu unidad de AdSense superior --></div>
 
     <div class="grid">
       <div class="card">
         <div class="form-group">
-          <label for="inf-amount">Monto actual ($)</label>
-          <input type="number" id="inf-amount" value="1000" min="1" step="100" />
+          <label for="inf-amount">Monto actual</label>
+          <input type="number" id="inf-amount" value="1000" min="0" step="100" />
         </div>
         <div class="form-group">
-          <label for="inf-rate">Inflación anual promedio (%)</label>
+          <div class="label-row">
+            <label for="inf-rate">Inflación anual promedio (%)</label>
+            <span class="hint-inline">0% – 100%</span>
+          </div>
           <input type="number" id="inf-rate" value="5" min="0" max="500" step="0.5" />
+          <input type="range" min="0" max="100" step="0.5" value="5" data-sync="inf-rate" aria-label="Deslizador inflación anual" />
         </div>
         <div class="form-group">
-          <label for="inf-years">Años proyectados</label>
-          <input type="number" id="inf-years" value="5" min="1" max="50" />
+          <div class="label-row">
+            <label for="inf-years">Años proyectados</label>
+            <span class="hint-inline">1 – 50 años</span>
+          </div>
+          <input type="number" id="inf-years" value="5" min="1" max="80" />
+          <input type="range" min="1" max="50" step="1" value="5" data-sync="inf-years" aria-label="Deslizador años proyectados" />
         </div>
-        <button class="calc-btn" onclick="calcInflacion()">Calcular impacto</button>
+        <div class="actions-row">
+          <button type="button" id="inf-calc-btn" class="calc-btn">Calcular impacto</button>
+          <button type="button" id="share-btn" class="btn-secondary">Compartir simulación</button>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" aria-live="polite">
         <div class="result-box">
           <div class="label">Poder de compra real equivalente</div>
-          <div class="total" id="inf-real" style="color: #f87171;">$0.00</div>
+          <div class="total text-danger" id="inf-real">$0.00</div>
         </div>
         <div class="breakdown">
           <div class="stat">
             <span>Costo futuro equivalente</span>
-            <strong id="inf-future" style="color: #fbbf24;">$0.00</strong>
+            <strong id="inf-future" class="text-warning">$0.00</strong>
           </div>
           <div class="stat">
             <span>Pérdida de valor</span>
-            <strong id="inf-loss" style="color: #f87171;">0%</strong>
+            <strong id="inf-loss" class="text-danger">0%</strong>
           </div>
         </div>
         <div class="bar-container">
@@ -71,7 +147,38 @@
       </div>
     </div>
 
-    <div class="ad-slot">Espacio reservado para anuncio inferior (Display Responsivo)</div>
+    <section class="card chart-section" aria-label="Gráfico de erosión por inflación">
+      <div class="chart-header">
+        <h2>Costo futuro vs. poder de compra real</h2>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span>Costo futuro equivalente</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#f87171;"></span>Poder de compra real</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="inf-chart"></div>
+
+      <details class="table-details">
+        <summary>Ver tabla de erosión año a año ▾</summary>
+        <div class="table-toolbar">
+          <button type="button" id="inf-csv" class="btn-secondary">Descargar CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Año</th>
+                <th>Poder de compra real</th>
+                <th>Costo futuro equiv.</th>
+                <th>Pérdida acumulada</th>
+              </tr>
+            </thead>
+            <tbody id="inf-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="ad-slot"><!-- Inserta aquí tu unidad de AdSense inferior --></div>
 
     <section class="content-box">
       <h2>&iquest;Qu&eacute; es la inflaci&oacute;n y c&oacute;mo afecta a tus ahorros?</h2>
@@ -103,31 +210,8 @@
       <a href="aviso-legal.html">Aviso Legal</a> |
       <a href="contacto.html">Contacto</a>
     </footer>
-  </div>
+  </main>
 
-  <script>
-    function formatMoney(num) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(num);
-    }
-    function calcInflacion() {
-      const amount = parseFloat(document.getElementById('inf-amount').value) || 0;
-      const rate = (parseFloat(document.getElementById('inf-rate').value) || 0) / 100;
-      const years = parseInt(document.getElementById('inf-years').value) || 1;
-
-      const factor = Math.pow(1 + rate, years);
-      const futureCost = amount * factor;
-      const realValue = factor > 0 ? amount / factor : 0;
-      const lossPct = amount > 0 ? ((amount - realValue) / amount) * 100 : 0;
-
-      document.getElementById('inf-real').textContent = formatMoney(realValue);
-      document.getElementById('inf-future').textContent = formatMoney(futureCost);
-      document.getElementById('inf-loss').textContent = lossPct.toFixed(1) + '%';
-
-      const keepPct = Math.max(0, Math.min(100, 100 - lossPct));
-      document.getElementById('inf-bar-keep').style.width = keepPct + '%';
-      document.getElementById('inf-bar-lost').style.width = (100 - keepPct) + '%';
-    }
-    calcInflacion();
-  </script>
+  <script defer src="app.js"></script>
 </body>
 </html>

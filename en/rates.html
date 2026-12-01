@@ -3,33 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Online APR to APY converter based on compounding frequency." />
-  <title>APR to APY Interest Rate Converter | FinanzasCalc</title>
+  <meta name="description" content="Online APR to APY converter with compounding frequency comparison table." />
+  <title>APR to APY Interest Rate Converter | FinanceCalc</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/en/rates.html" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/tasas.html" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/rates.html" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/tasas.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FinanceCalc" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://financecalc.xyz/en/rates.html" />
+  <meta property="og:title" content="APR to APY Interest Rate Converter | FinanceCalc" />
+  <meta property="og:description" content="Convert between Annual Percentage Rate (APR) and Annual Percentage Yield (APY) based on compounding frequency." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="APR to APY Interest Rate Converter | FinanceCalc" />
+  <meta name="twitter:description" content="Convert between Annual Percentage Rate (APR) and Annual Percentage Yield (APY) based on compounding frequency." />
   <link rel="stylesheet" href="../style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "APR to APY Converter - FinanceCalc",
+    "url": "https://financecalc.xyz/en/rates.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="rates">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
+      <a href="index.html" class="brand">Finance<span>Calc</span></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Compound Interest</a>
         <a href="inflation.html" class="nav-link">Inflation</a>
-        <a href="rates.html" class="nav-link active">APR / APY Rates</a>
+        <a href="rates.html" class="nav-link active" aria-current="page">APR / APY Rates</a>
         <a href="savings.html" class="nav-link">Savings Goal</a>
-        <a href="../tasas.html" class="lang-btn">ES</a>
+      </div>
+      <div class="nav-controls">
+        <a href="../tasas.html" class="lang-btn" hreflang="es">ES</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container">
     <header>
       <h1>APR to APY Rate Converter</h1>
       <p>Convert between Annual Percentage Rate (APR) and Annual Percentage Yield (APY).</p>
     </header>
 
-    <div class="ad-slot">Reserved space for top ad unit (Responsive Display)</div>
+    <div class="ad-slot"><!-- Insert top AdSense unit here --></div>
 
     <div class="grid">
       <div class="card">
@@ -41,8 +71,12 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="rate-val">Annual rate (%)</label>
+          <div class="label-row">
+            <label for="rate-val">Annual rate (%)</label>
+            <span class="hint-inline">0% – 200%</span>
+          </div>
           <input type="number" id="rate-val" value="5" min="0" max="1000" step="0.1" />
+          <input type="range" min="0" max="200" step="0.5" value="5" data-sync="rate-val" aria-label="Annual rate slider" />
         </div>
         <div class="form-group">
           <label for="rate-freq">Compounding frequency</label>
@@ -51,12 +85,16 @@
             <option value="4">Quarterly (4 periods/year)</option>
             <option value="2">Semi-annually (2 periods/year)</option>
             <option value="365">Daily (365 periods/year)</option>
+            <option value="1">Annually (1 period/year)</option>
           </select>
         </div>
-        <button class="calc-btn" onclick="calcTasas()">Convert rate</button>
+        <div class="actions-row">
+          <button type="button" id="rate-calc-btn" class="calc-btn">Convert rate</button>
+          <button type="button" id="share-btn" class="btn-secondary">Share simulation</button>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" aria-live="polite">
         <div class="result-box">
           <div class="label" id="rate-result-label">Annual Percentage Yield (APY)</div>
           <div class="total" id="rate-result">0.00%</div>
@@ -64,18 +102,36 @@
         <div class="breakdown">
           <div class="stat">
             <span>Periodic rate</span>
-            <strong id="rate-periodic" style="color: #60a5fa;">0.00%</strong>
+            <strong id="rate-periodic" class="text-blue">0.00%</strong>
           </div>
           <div class="stat">
             <span>Effective monthly rate</span>
-            <strong id="rate-monthly" style="color: var(--accent);">0.00%</strong>
+            <strong id="rate-monthly" class="text-accent">0.00%</strong>
           </div>
         </div>
         <p class="note">APY reflects your actual annual return after accounting for compound interest.</p>
       </div>
     </div>
 
-    <div class="ad-slot">Reserved space for bottom ad unit (Responsive Display)</div>
+    <section class="card chart-section" aria-label="Compounding frequency comparison">
+      <div class="chart-header">
+        <h2>Comparison across compounding frequencies</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Compounding</th>
+              <th>Periodic rate</th>
+              <th>Equivalent rate</th>
+            </tr>
+          </thead>
+          <tbody id="rate-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ad-slot"><!-- Insert bottom AdSense unit here --></div>
 
     <section class="content-box">
       <h2>APR vs. APY: Understanding the Core Difference</h2>
@@ -99,35 +155,8 @@
       <a href="legal.html#terms">Legal Notice</a> |
       <a href="legal.html#contact">Contact</a>
     </footer>
-  </div>
+  </main>
 
-  <script>
-    function calcTasas() {
-      const type = document.getElementById('rate-type').value;
-      const val = (parseFloat(document.getElementById('rate-val').value) || 0) / 100;
-      const n = parseInt(document.getElementById('rate-freq').value) || 12;
-
-      let resultRate = 0, periodicRate = 0, tea = 0;
-
-      if (type === 'tna_to_tea') {
-        periodicRate = val / n;
-        tea = Math.pow(1 + periodicRate, n) - 1;
-        resultRate = tea;
-        document.getElementById('rate-result-label').textContent = "Annual Percentage Yield (APY)";
-      } else {
-        tea = val;
-        periodicRate = Math.pow(1 + tea, 1 / n) - 1;
-        resultRate = periodicRate * n;
-        document.getElementById('rate-result-label').textContent = "Annual Percentage Rate (APR)";
-      }
-
-      const effMonthly = Math.pow(1 + tea, 1 / 12) - 1;
-
-      document.getElementById('rate-result').textContent = (resultRate * 100).toFixed(2) + '%';
-      document.getElementById('rate-periodic').textContent = (periodicRate * 100).toFixed(2) + '%';
-      document.getElementById('rate-monthly').textContent = (effMonthly * 100).toFixed(2) + '%';
-    }
-    calcTasas();
-  </script>
+  <script defer src="../app.js"></script>
 </body>
 </html>

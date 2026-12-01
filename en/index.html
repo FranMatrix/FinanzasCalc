@@ -3,75 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Free compound interest calculator with monthly contributions and monthly or annual compounding frequency." />
-  <title>Compound Interest Calculator Online | FinanzasCalc</title>
+  <meta name="description" content="Free compound interest calculator with monthly contributions, inflation adjustment, interactive chart, and yearly breakdown." />
+  <title>Compound Interest Calculator Online | FinanceCalc</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/en/" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FinanceCalc" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://financecalc.xyz/en/" />
+  <meta property="og:title" content="Compound Interest Calculator Online | FinanceCalc" />
+  <meta property="og:description" content="Simulate the growth of your savings and investments with recurring contributions, interactive charts, and inflation adjustment." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Compound Interest Calculator Online | FinanceCalc" />
+  <meta name="twitter:description" content="Simulate the growth of your savings and investments with recurring contributions, interactive charts, and inflation adjustment." />
   <link rel="stylesheet" href="../style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Compound Interest Calculator - FinanceCalc",
+        "url": "https://financecalc.xyz/en/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does time matter more than initial deposit size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because exponential growth accelerates in later years, the final years of a long-term investment often generate more interest than all early years combined."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these results account for inflation or taxes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default figures represent gross nominal returns, and you can enter an optional annual inflation rate to view inflation-adjusted purchasing power."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="compound">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
+      <a href="index.html" class="brand">Finance<span>Calc</span></a>
       <div class="nav-links">
-        <a href="index.html" class="nav-link active">Compound Interest</a>
+        <a href="index.html" class="nav-link active" aria-current="page">Compound Interest</a>
         <a href="inflation.html" class="nav-link">Inflation</a>
         <a href="rates.html" class="nav-link">APR / APY Rates</a>
         <a href="savings.html" class="nav-link">Savings Goal</a>
-        <a href="../index.html" class="lang-btn">ES</a>
+      </div>
+      <div class="nav-controls">
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="ARS">ARS ($)</option>
+          <option value="MXN">MXN ($)</option>
+          <option value="COP">COP ($)</option>
+          <option value="CLP">CLP ($)</option>
+          <option value="PEN">PEN (S/)</option>
+        </select>
+        <a href="../index.html" class="lang-btn" hreflang="es">ES</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container">
     <header>
       <h1>Compound Interest Calculator</h1>
-      <p>Simulate the growth of your savings and investments with monthly or annual compounding.</p>
+      <p>Simulate the growth of your savings and investments with monthly, quarterly, or annual compounding.</p>
     </header>
 
-    <div class="ad-slot">Reserved space for top ad unit (Responsive Display)</div>
+    <div class="ad-slot"><!-- Insert top AdSense unit here --></div>
 
     <div class="grid">
       <div class="card">
         <div class="form-group">
-          <label for="ic-initial">Initial deposit ($)</label>
+          <label for="ic-initial">Initial deposit</label>
           <input type="number" id="ic-initial" value="1000" min="0" step="100" />
         </div>
         <div class="form-group">
-          <label for="ic-monthly">Monthly contribution ($)</label>
+          <label for="ic-monthly">Monthly contribution</label>
           <input type="number" id="ic-monthly" value="200" min="0" step="50" />
         </div>
         <div class="form-group">
-          <label for="ic-rate">Annual interest rate (%)</label>
-          <input type="number" id="ic-rate" value="8" min="0" max="200" step="0.5" />
+          <div class="label-row">
+            <label for="ic-rate">Annual interest rate (%)</label>
+            <span class="hint-inline">0% – 50%</span>
+          </div>
+          <input type="number" id="ic-rate" value="8" min="0" max="500" step="0.5" />
+          <input type="range" min="0" max="50" step="0.5" value="8" data-sync="ic-rate" aria-label="Annual interest rate slider" />
         </div>
         <div class="form-group">
           <label for="ic-freq">Compounding frequency</label>
           <select id="ic-freq">
             <option value="12">Monthly (12 times per year)</option>
+            <option value="4">Quarterly (4 times per year)</option>
             <option value="1">Annually (1 time per year)</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="ic-years">Time horizon (years)</label>
-          <input type="number" id="ic-years" value="10" min="1" max="50" />
+          <div class="label-row">
+            <label for="ic-years">Time horizon (years)</label>
+            <span class="hint-inline">1 – 50 yrs</span>
+          </div>
+          <input type="number" id="ic-years" value="10" min="1" max="80" />
+          <input type="range" min="1" max="50" step="1" value="10" data-sync="ic-years" aria-label="Time horizon slider" />
         </div>
-        <button class="calc-btn" onclick="calcInteres()">Calculate projection</button>
+        <div class="form-group">
+          <label for="ic-inflation">Estimated annual inflation (% optional)</label>
+          <input type="number" id="ic-inflation" value="0" min="0" max="500" step="0.5" />
+        </div>
+        <div class="actions-row">
+          <button type="button" id="ic-calc-btn" class="calc-btn">Calculate projection</button>
+          <button type="button" id="share-btn" class="btn-secondary">Share simulation</button>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" aria-live="polite">
         <div class="result-box">
           <div class="label">Estimated final balance</div>
           <div class="total" id="ic-final">$0.00</div>
+          <div class="sub-result" id="ic-real-wrap" hidden>
+            Real purchasing power (inflation-adjusted): <strong id="ic-real">$0.00</strong>
+          </div>
         </div>
         <div class="breakdown">
           <div class="stat">
             <span>Total principal contributed</span>
-            <strong id="ic-contrib" style="color: #60a5fa;">$0.00</strong>
+            <strong id="ic-contrib" class="text-blue">$0.00</strong>
           </div>
           <div class="stat">
             <span>Total interest earned</span>
-            <strong id="ic-gain" style="color: var(--accent);">$0.00</strong>
+            <strong id="ic-gain" class="text-accent">$0.00</strong>
           </div>
         </div>
         <div class="bar-container">
@@ -82,21 +166,54 @@
       </div>
     </div>
 
-    <div class="ad-slot">Reserved space for bottom ad unit (Responsive Display)</div>
+    <section class="card chart-section" aria-label="Yearly growth chart and breakdown">
+      <div class="chart-header">
+        <h2>Year-by-year growth</h2>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Total balance</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#60a5fa;"></span>Principal contributed</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span>Real value (if inflation set)</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="ic-chart"></div>
+
+      <details class="table-details">
+        <summary>View yearly breakdown table ▾</summary>
+        <div class="table-toolbar">
+          <button type="button" id="ic-csv" class="btn-secondary">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Principal contributed</th>
+                <th>Annual interest</th>
+                <th>Cumulative interest</th>
+                <th>Total balance</th>
+              </tr>
+            </thead>
+            <tbody id="ic-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="ad-slot"><!-- Insert bottom AdSense unit here --></div>
 
     <section class="content-box">
       <h2>What Is Compound Interest and How Does It Work?</h2>
       <p>Compound interest is the financial mechanism where returns earned on your initial principal are automatically reinvested to generate additional interest in subsequent periods. Unlike simple interest &mdash;which is calculated solely on the original deposit&mdash; compound interest allows your balance to grow exponentially over time.</p>
 
       <h2>Compound Interest Formula with Regular Contributions</h2>
-      <p>To project the future value of an initial deposit combined with end-of-month recurring contributions, financial models use the standard compounding equation:</p>
-      <p><strong>FV = P &times; (1 + r/n)<sup>n&times;t</sup> + PMT &times; [ ((1 + r/n)<sup>n&times;t</sup> &minus; 1) / (r/n) ]</strong></p>
+      <p>To project the future value of an initial deposit combined with contributions credited at the end of each compounding period, financial models use the standard compounding equation:</p>
+      <p><strong>FV = P &times; (1 + r/n)<sup>n&times;t</sup> + PMT<sub>period</sub> &times; [ ((1 + r/n)<sup>n&times;t</sup> &minus; 1) / (r/n) ]</strong></p>
       <ul>
         <li><strong>FV:</strong> Future value or estimated ending balance.</li>
         <li><strong>P:</strong> Initial principal deposit.</li>
-        <li><strong>PMT:</strong> Periodic contribution added each interval.</li>
+        <li><strong>PMT<sub>period</sub>:</strong> Contributions accumulated per compounding interval (monthly deposit under monthly compounding, or annual sum under annual compounding).</li>
         <li><strong>r:</strong> Annual nominal interest rate in decimal form.</li>
-        <li><strong>n:</strong> Compounding frequency per year (12 for monthly, 1 for annually).</li>
+        <li><strong>n:</strong> Compounding frequency per year (12 monthly, 4 quarterly, 1 annually).</li>
         <li><strong>t:</strong> Investment time horizon in years.</li>
       </ul>
 
@@ -107,14 +224,14 @@
       <p>Suppose you start with an initial deposit of <strong>$1,000</strong> and contribute <strong>$200 per month</strong> over <strong>10 years</strong> at an estimated <strong>8% annual rate</strong>:</p>
       <ul>
         <li><strong>Total out-of-pocket principal:</strong> $1,000 + ($200 &times; 120 months) = <strong>$25,000.00</strong>.</li>
-        <li><strong>Ending balance with monthly compounding:</strong> <strong>$38,808.81</strong> ($13,808.81 in interest earned).</li>
+        <li><strong>Ending balance with monthly compounding:</strong> <strong>$38,808.85</strong> ($13,808.85 in interest earned).</li>
         <li><strong>Ending balance with annual compounding:</strong> <strong>$36,936.67</strong> ($11,936.67 in interest earned).</li>
       </ul>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
       <ul>
         <li><strong>Why does time matter more than initial deposit size?</strong> Because exponential growth accelerates in later years, the final years of a long-term investment often generate more interest than all early years combined.</li>
-        <li><strong>Do these results account for inflation or taxes?</strong> No. Figures represent gross nominal returns. Use our <a href="inflation.html" style="color: var(--accent);">Inflation Calculator</a> to estimate real purchasing power.</li>
+        <li><strong>Do these results account for inflation or taxes?</strong> By default figures show gross nominal returns, though you can enter an optional annual inflation rate above or use our <a href="inflation.html">Inflation Calculator</a> to estimate real purchasing power.</li>
       </ul>
     </section>
 
@@ -123,45 +240,8 @@
       <a href="legal.html#terms">Legal Notice</a> |
       <a href="legal.html#contact">Contact</a>
     </footer>
-  </div>
+  </main>
 
-  <script>
-    function formatMoney(num) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(num);
-    }
-    function calcInteres() {
-      const initial = parseFloat(document.getElementById('ic-initial').value) || 0;
-      const monthly = parseFloat(document.getElementById('ic-monthly').value) || 0;
-      const rate = (parseFloat(document.getElementById('ic-rate').value) || 0) / 100;
-      const freq = parseInt(document.getElementById('ic-freq').value) || 12;
-      const years = parseInt(document.getElementById('ic-years').value) || 1;
-
-      const totalMonths = years * 12;
-      let balance = initial;
-
-      if (freq === 12) {
-        const mRate = rate / 12;
-        for (let i = 0; i < totalMonths; i++) {
-          balance = balance * (1 + mRate) + monthly;
-        }
-      } else {
-        for (let y = 0; y < years; y++) {
-          balance = balance * (1 + rate) + (monthly * 12);
-        }
-      }
-
-      const contrib = initial + (monthly * totalMonths);
-      const gain = Math.max(0, balance - contrib);
-
-      document.getElementById('ic-final').textContent = formatMoney(balance);
-      document.getElementById('ic-contrib').textContent = formatMoney(contrib);
-      document.getElementById('ic-gain').textContent = formatMoney(gain);
-
-      const capPct = balance > 0 ? (contrib / balance) * 100 : 50;
-      document.getElementById('ic-bar-cap').style.width = capPct + '%';
-      document.getElementById('ic-bar-int').style.width = (100 - capPct) + '%';
-    }
-    calcInteres();
-  </script>
+  <script defer src="../app.js"></script>
 </body>
 </html>

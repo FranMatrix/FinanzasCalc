@@ -3,56 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Monthly savings goal calculator to plan financial targets." />
-  <title>Monthly Savings Goal Calculator | FinanzasCalc</title>
+  <meta name="description" content="Monthly savings goal calculator with interactive progress chart and yearly breakdown table." />
+  <title>Monthly Savings Goal Calculator | FinanceCalc</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/en/savings.html" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/ahorro.html" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/savings.html" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/ahorro.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FinanceCalc" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://financecalc.xyz/en/savings.html" />
+  <meta property="og:title" content="Monthly Savings Goal Calculator | FinanceCalc" />
+  <meta property="og:description" content="Find out how much you need to save each month to reach your financial target." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Monthly Savings Goal Calculator | FinanceCalc" />
+  <meta name="twitter:description" content="Find out how much you need to save each month to reach your financial target." />
   <link rel="stylesheet" href="../style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Monthly Savings Goal Calculator - FinanceCalc",
+    "url": "https://financecalc.xyz/en/savings.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="savings">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
+      <a href="index.html" class="brand">Finance<span>Calc</span></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Compound Interest</a>
         <a href="inflation.html" class="nav-link">Inflation</a>
         <a href="rates.html" class="nav-link">APR / APY Rates</a>
-        <a href="savings.html" class="nav-link active">Savings Goal</a>
-        <a href="../ahorro.html" class="lang-btn">ES</a>
+        <a href="savings.html" class="nav-link active" aria-current="page">Savings Goal</a>
+      </div>
+      <div class="nav-controls">
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="ARS">ARS ($)</option>
+          <option value="MXN">MXN ($)</option>
+          <option value="COP">COP ($)</option>
+          <option value="CLP">CLP ($)</option>
+          <option value="PEN">PEN (S/)</option>
+        </select>
+        <a href="../ahorro.html" class="lang-btn" hreflang="es">ES</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container">
     <header>
       <h1>Savings Goal Calculator</h1>
       <p>Find out how much you need to save each month to reach your target amount.</p>
     </header>
 
-    <div class="ad-slot">Reserved space for top ad unit (Responsive Display)</div>
+    <div class="ad-slot"><!-- Insert top AdSense unit here --></div>
 
     <div class="grid">
       <div class="card">
         <div class="form-group">
-          <label for="sav-goal">Target savings goal ($)</label>
-          <input type="number" id="sav-goal" value="15000" min="100" step="500" />
+          <label for="sav-goal">Target savings goal</label>
+          <input type="number" id="sav-goal" value="15000" min="0" step="500" />
         </div>
         <div class="form-group">
-          <label for="sav-initial">Current initial savings ($)</label>
+          <label for="sav-initial">Current initial savings</label>
           <input type="number" id="sav-initial" value="1000" min="0" step="100" />
         </div>
         <div class="form-group">
-          <label for="sav-years">Timeframe (years)</label>
-          <input type="number" id="sav-years" value="3" min="1" max="50" />
+          <div class="label-row">
+            <label for="sav-years">Timeframe (years)</label>
+            <span class="hint-inline">1 – 50 yrs</span>
+          </div>
+          <input type="number" id="sav-years" value="3" min="1" max="80" />
+          <input type="range" min="1" max="50" step="1" value="3" data-sync="sav-years" aria-label="Timeframe slider" />
         </div>
         <div class="form-group">
-          <label for="sav-rate">Expected annual return (%)</label>
-          <input type="number" id="sav-rate" value="5" min="0" max="100" step="0.5" />
+          <div class="label-row">
+            <label for="sav-rate">Expected annual return (%)</label>
+            <span class="hint-inline">0% – 50%</span>
+          </div>
+          <input type="number" id="sav-rate" value="5" min="0" max="200" step="0.5" />
+          <input type="range" min="0" max="50" step="0.5" value="5" data-sync="sav-rate" aria-label="Expected return slider" />
         </div>
-        <button class="calc-btn" onclick="calcAhorro()">Calculate monthly savings</button>
+        <div class="actions-row">
+          <button type="button" id="sav-calc-btn" class="calc-btn">Calculate monthly savings</button>
+          <button type="button" id="share-btn" class="btn-secondary">Share simulation</button>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" aria-live="polite">
         <div class="result-box">
           <div class="label">Required monthly savings</div>
           <div class="total" id="sav-monthly">$0.00</div>
@@ -60,18 +111,54 @@
         <div class="breakdown">
           <div class="stat">
             <span>Weekly equivalent</span>
-            <strong id="sav-weekly" style="color: #60a5fa;">$0.00</strong>
+            <strong id="sav-weekly" class="text-blue">$0.00</strong>
           </div>
           <div class="stat">
             <span>Interest earned</span>
-            <strong id="sav-interest" style="color: var(--accent);">$0.00</strong>
+            <strong id="sav-interest" class="text-accent">$0.00</strong>
           </div>
         </div>
+        <div class="bar-container">
+          <div class="bar-blue" id="sav-bar-cap" style="width: 85%;"></div>
+          <div class="bar-green" id="sav-bar-int" style="width: 15%;"></div>
+        </div>
         <p class="note">Investing your savings along the way lowers the amount you need to contribute out of pocket.</p>
+        <div id="sav-banner" class="info-banner" hidden></div>
       </div>
     </div>
 
-    <div class="ad-slot">Reserved space for bottom ad unit (Responsive Display)</div>
+    <section class="card chart-section" aria-label="Goal progress chart">
+      <div class="chart-header">
+        <h2>Year-by-year progress toward your goal</h2>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Projected balance</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#60a5fa;"></span>Principal contributed</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="sav-chart"></div>
+
+      <details class="table-details">
+        <summary>View yearly breakdown table ▾</summary>
+        <div class="table-toolbar">
+          <button type="button" id="sav-csv" class="btn-secondary">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Principal contributed</th>
+                <th>Interest earned</th>
+                <th>Projected balance</th>
+              </tr>
+            </thead>
+            <tbody id="sav-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="ad-slot"><!-- Insert bottom AdSense unit here --></div>
 
     <section class="content-box">
       <h2>How to Calculate Your Required Monthly Savings</h2>
@@ -81,7 +168,7 @@
       <p>When cash sits in a zero-interest checking account, 100% of your goal must come from your paycheck. Placing monthly deposits into an interest-bearing account allows compound returns to cover a meaningful share of the target:</p>
       <ul>
         <li><strong>$15,000 goal in 3 years with $1,000 initial savings at 0% APY:</strong> Requires <strong>$388.89 per month</strong> out of pocket.</li>
-        <li><strong>Same goal earning 5% APY:</strong> Drops your required contribution to <strong>$351.23 per month</strong>, as interest contributes over $1,350 toward your target.</li>
+        <li><strong>Same goal earning 5% APY:</strong> Drops your required contribution to <strong>$357.09 per month</strong>, as interest contributes $1,144.67 toward your target.</li>
       </ul>
 
       <h2>Practical Tips to Hit Your Savings Target</h2>
@@ -96,38 +183,8 @@
       <a href="legal.html#terms">Legal Notice</a> |
       <a href="legal.html#contact">Contact</a>
     </footer>
-  </div>
+  </main>
 
-  <script>
-    function formatMoney(num) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(num);
-    }
-    function calcAhorro() {
-      const goal = parseFloat(document.getElementById('sav-goal').value) || 0;
-      const initial = parseFloat(document.getElementById('sav-initial').value) || 0;
-      const years = parseInt(document.getElementById('sav-years').value) || 1;
-      const rate = (parseFloat(document.getElementById('sav-rate').value) || 0) / 100;
-
-      const months = years * 12;
-      const mRate = rate / 12;
-      const futureInitial = initial * Math.pow(1 + mRate, months);
-      const remaining = Math.max(0, goal - futureInitial);
-
-      let monthlyNeeded = 0;
-      if (mRate > 0) {
-        monthlyNeeded = remaining / ((Math.pow(1 + mRate, months) - 1) / mRate);
-      } else {
-        monthlyNeeded = remaining / months;
-      }
-
-      const totalDeposited = initial + monthlyNeeded * months;
-      const interestEarned = Math.max(0, goal - totalDeposited);
-
-      document.getElementById('sav-monthly').textContent = formatMoney(monthlyNeeded);
-      document.getElementById('sav-weekly').textContent = formatMoney(monthlyNeeded / 4.33);
-      document.getElementById('sav-interest').textContent = formatMoney(interestEarned);
-    }
-    calcAhorro();
-  </script>
+  <script defer src="../app.js"></script>
 </body>
 </html>

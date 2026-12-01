@@ -1,41 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://financecalc.xyz/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/"/>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://financecalc.xyz/ahorro.html</loc>
-  </url>
-  <url>
-    <loc>https://financecalc.xyz/aviso-legal.html</loc>
-  </url>
-  <url>
-    <loc>https://financecalc.xyz/contacto.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/ahorro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/savings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/ahorro.html"/>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://financecalc.xyz/inflacion.html</loc>
-  </url>
-  <url>
-    <loc>https://financecalc.xyz/privacidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/inflacion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/inflation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/inflacion.html"/>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://financecalc.xyz/tasas.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/tasas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/rates.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/tasas.html"/>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://financecalc.xyz/contacto.html</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://financecalc.xyz/privacidad.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://financecalc.xyz/aviso-legal.html</loc>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://financecalc.xyz/en/</loc>
-  </url>
-  <url>
-    <loc>https://financecalc.xyz/en/inflation.html</loc>
-  </url>
-  <url>
-    <loc>https://financecalc.xyz/en/legal.html</loc>
-  </url>
-  <url>
-    <loc>https://financecalc.xyz/en/rates.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/"/>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://financecalc.xyz/en/savings.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/ahorro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/savings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/ahorro.html"/>
+    <priority>0.9</priority>
   </url>
-
+  <url>
+    <loc>https://financecalc.xyz/en/inflation.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/inflacion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/inflation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/inflacion.html"/>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://financecalc.xyz/en/rates.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://financecalc.xyz/tasas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/rates.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/tasas.html"/>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://financecalc.xyz/en/legal.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>

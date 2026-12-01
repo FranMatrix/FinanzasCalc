@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contacta con el equipo de FinanzasCalc para sugerencias, consultas o reporte de errores." />
   <title>Contacto | FinanzasCalc</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://financecalc.xyz/contacto.html" />
+  <link rel="alternate" hreflang="es" href="https://financecalc.xyz/contacto.html" />
+  <link rel="alternate" hreflang="en" href="https://financecalc.xyz/en/legal.html#contact" />
+  <link rel="alternate" hreflang="x-default" href="https://financecalc.xyz/contacto.html" />
   <link rel="stylesheet" href="style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9592643244387643"
      crossorigin="anonymous"></script>
 </head>
-<body>
-  <nav class="navbar">
+<body data-calc="contact">
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+  <nav class="navbar" aria-label="Navegación principal">
     <div class="nav-inner">
       <a href="index.html" class="brand">Finanzas<span>Calc</span></a>
       <div class="nav-links">
@@ -17,17 +25,20 @@
         <a href="inflacion.html" class="nav-link">Inflación</a>
         <a href="tasas.html" class="nav-link">Tasas TNA / TEA</a>
         <a href="ahorro.html" class="nav-link">Meta de Ahorro</a>
-        <a href="en/legal.html" class="lang-btn">EN</a>
+      </div>
+      <div class="nav-controls">
+        <a href="en/legal.html#contact" class="lang-btn" hreflang="en">EN</a>
       </div>
     </div>
   </nav>
-  <div class="container">
+
+  <main id="main-content" class="container">
     <header>
       <h1>Contacto</h1>
-      <p>Envíanos tus sugerencias o consultas.</p>
+      <p>Envíanos tus sugerencias, consultas o reportes de errores.</p>
     </header>
     <div class="card" style="max-width: 600px; margin: 0 auto;">
-      <form onsubmit="event.preventDefault(); document.getElementById('c-status').style.display='block';">
+      <form id="contact-form">
         <div class="form-group">
           <label for="c-name">Nombre</label>
           <input type="text" id="c-name" required />
@@ -40,16 +51,21 @@
           <label for="c-msg">Mensaje</label>
           <textarea id="c-msg" rows="4" required></textarea>
         </div>
-        <button type="submit" class="calc-btn">Enviar mensaje</button>
+        <div class="actions-row">
+          <button type="submit" class="calc-btn">Abrir correo y enviar</button>
+          <button type="button" id="copy-email-btn" class="btn-secondary">Copiar correo</button>
+        </div>
       </form>
-      <p id="c-status" class="note" style="margin-top: 14px; color: var(--accent); display: none;">¡Mensaje registrado correctamente!</p>
-      <p class="note" style="margin-top: 16px;">Correo directo: <strong>fraanbusiness1@gmail.com</strong></p>
+      <p id="c-status" class="info-banner" hidden></p>
+      <p class="note" style="margin-top: 16px;">Correo directo: <a href="mailto:fraanbusiness1@gmail.com" style="color: var(--accent);"><strong>fraanbusiness1@gmail.com</strong></a></p>
     </div>
     <footer>
       <a href="privacidad.html">Política de Privacidad</a> |
       <a href="aviso-legal.html">Aviso Legal</a> |
       <a href="contacto.html">Contacto</a>
     </footer>
-  </div>
+  </main>
+
+  <script defer src="app.js"></script>
 </body>
 </html>
