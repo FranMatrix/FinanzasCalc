@@ -161,19 +161,35 @@
     });
   }
 
+  function updateRangeFill(slider) {
+    const min = parseFloat(slider.min) || 0;
+    const max = parseFloat(slider.max) || 100;
+    const val = parseFloat(slider.value);
+    const pct = max > min ? clamp(((val - min) / (max - min)) * 100, 0, 100) : 0;
+    slider.style.setProperty('--pct', `${pct}%`);
+  }
+
   function bindAutoCalc(inputIds, calcFn) {
     const sliders = document.querySelectorAll('input[type="range"][data-sync]');
     sliders.forEach((slider) => {
       const target = document.getElementById(slider.dataset.sync);
       if (!target) return;
-      slider.value = target.value;
+      const initialVal = parseFloat(target.value);
+      if (Number.isFinite(initialVal)) {
+        slider.value = clamp(initialVal, parseFloat(slider.min), parseFloat(slider.max));
+      }
+      updateRangeFill(slider);
       slider.addEventListener('input', () => {
         target.value = slider.value;
+        updateRangeFill(slider);
         calcFn();
       });
       target.addEventListener('input', () => {
         const v = parseFloat(target.value);
-        if (Number.isFinite(v)) slider.value = clamp(v, parseFloat(slider.min), parseFloat(slider.max));
+        if (Number.isFinite(v)) {
+          slider.value = clamp(v, parseFloat(slider.min), parseFloat(slider.max));
+          updateRangeFill(slider);
+        }
       });
     });
 
